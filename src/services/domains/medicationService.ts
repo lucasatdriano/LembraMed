@@ -76,6 +76,21 @@ const medicationService = {
         }
     },
 
+    findMedicationsActive: async (): Promise<Medication[]> => {
+        try {
+            const response = await api.get<{ medications: Medication[] }>(
+                API_ROUTES.MEDICATIONS.MEDICATIONS_ACTIVE,
+            );
+
+            console.log(response);
+
+            return response.data.medications;
+        } catch (error: any) {
+            toast.error('Erro ao buscar medicamentos ativos');
+            throw error;
+        }
+    },
+
     getMedicationHistory: async (
         medicationId: string,
         filters?: MedicationHistoryFilters,

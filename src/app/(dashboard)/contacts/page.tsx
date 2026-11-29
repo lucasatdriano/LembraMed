@@ -1,15 +1,19 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
-import FloatingActionButton from '@/components/layouts/FabButton';
+import { toast } from 'sonner';
+import { useCallback, useEffect, useState } from 'react';
 import contactService from '@/services/domains/contactService';
+import { localNotificationService } from '@/services/device/LocalNotificationService';
 import { Contact, ContactsResponse } from '@/interfaces/contact';
-import CardContact from '@/components/cards/CardContact';
 import { useSearch } from '@/contexts/SearchContext';
+import FloatingActionButton from '@/components/layouts/FabButton';
+import CardContact from '@/components/cards/CardContact';
 import Pagination from '@/components/layouts/Pagination';
 
 export default function ContactScreen() {
     const [contacts, setContacts] = useState<Contact[]>([]);
+    const [isSchedulingNotification, setIsSchedulingNotification] =
+        useState(false);
     const [loading, setLoading] = useState(true);
     const { searchValue } = useSearch();
     const [pagination, setPagination] = useState({

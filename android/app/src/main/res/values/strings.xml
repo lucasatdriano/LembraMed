@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LembraMed</string>
+    <string name="title_activity_main">LembraMed</string>
+    <string name="package_name">com.lucasadriano.lembramed</string>
+    <string name="custom_url_scheme">com.lucasadriano.lembramed</string>
+</resources>

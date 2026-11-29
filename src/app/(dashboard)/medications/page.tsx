@@ -7,6 +7,7 @@ import medicationService from '@/services/domains/medicationService';
 import { useSearch } from '@/contexts/SearchContext';
 import Pagination from '@/components/layouts/Pagination';
 import CardMedication from '@/components/cards/cardMedication/CardMedication';
+import { localNotificationService } from '@/services/device/LocalNotificationService';
 
 export default function MedicationScheduleScreen() {
     const [medications, setMedications] = useState<Medication[]>([]);
@@ -45,13 +46,34 @@ export default function MedicationScheduleScreen() {
         [],
     );
 
+    const syncActiveMedications = useCallback(async () => {
+        try {
+            const activeMedications =
+                await medicationService.findMedicationsActive();
+
+            await localNotificationService.syncMedicationNotifications(
+                activeMedications,
+            );
+        } catch (error) {
+            console.error(
+                '[LembraMed] Erro ao sincronizar notificações:',
+                error,
+            );
+        }
+    }, []);
+
     useEffect(() => {
         fetchMedications(searchValue, 1);
     }, [searchValue, fetchMedications]);
 
-    const handleMedicationCreated = useCallback(() => {
-        fetchMedications(searchValue, 1);
-    }, [fetchMedications, searchValue]);
+    useEffect(() => {
+        syncActiveMedications();
+    }, [syncActiveMedications]);
+
+    const handleMedicationCreated = useCallback(async () => {
+        await fetchMedications(searchValue, 1);
+        await syncActiveMedications();
+    }, [fetchMedications, searchValue, syncActiveMedications]);
 
     const handlePageChange = (page: number) => {
         fetchMedications(searchValue, page);
@@ -117,12 +139,14 @@ export default function MedicationScheduleScreen() {
                                 <CardMedication
                                     key={medication.id}
                                     medicationData={medication}
-                                    onUpdate={() =>
-                                        fetchMedications(
+                                    onUpdate={async () => {
+                                        await fetchMedications(
                                             searchValue,
                                             pagination.currentPage,
-                                        )
-                                    }
+                                        );
+
+                                        await syncActiveMedications();
+                                    }}
                                 />
                             ))}
                         </div>

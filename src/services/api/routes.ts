@@ -29,6 +29,7 @@ const API_ROUTES = {
         SEARCH_MEDICATIONS: `/medications/search`,
         MEDICATION: ({ medicationId }: Params) =>
             `/medications/${medicationId}`,
+        MEDICATIONS_ACTIVE: `/medications/medicationsActive`,
         MEDICATION_HISTORY: ({ medicationId }: Params) =>
             `/medications/${medicationId}/history`,
         CREATE_MEDICATION: `/medications/`,

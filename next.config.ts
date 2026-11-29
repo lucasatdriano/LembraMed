@@ -8,9 +8,9 @@ const pwaConfig = withPWA({
     register: true,
     skipWaiting: true,
     dynamicStartUrl: true,
-    sw: 'custom-worker.js',
+    sw: 'sw.js',
     buildExcludes: [
-        /middleware-manifest\.json$/,
+        /middleware-manifest.*\.json$/,
         /_buildManifest\.js$/,
         /_ssgManifest\.js$/,
         /app-build-manifest\.json$/,
@@ -31,14 +31,7 @@ const pwaConfig = withPWA({
 });
 
 const nextConfig: NextConfig = {
-    async rewrites() {
-        return [
-            {
-                source: '/notifications/:path*',
-                destination: 'http://localhost:3000/notifications/:path*', // Proxy para o backend
-            },
-        ];
-    },
+    output: 'export',
 
     webpack: (config) => {
         config.resolve.alias = {
@@ -52,6 +45,7 @@ const nextConfig: NextConfig = {
     },
 
     images: {
+        unoptimized: true,
         remotePatterns: [
             {
                 protocol: 'https',

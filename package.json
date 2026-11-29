@@ -6,10 +6,15 @@
         "dev": "next dev --turbopack -p 3001",
         "build": "next build --turbopack",
         "start": "next start",
+        "start:out": "serve out",
         "lint": "biome check",
         "format": "biome format --write"
     },
     "dependencies": {
+        "@capacitor/android": "^8.6.2",
+        "@capacitor/core": "^8.6.2",
+        "@capacitor/ios": "^8.6.2",
+        "@capacitor/local-notifications": "^8.3.1",
         "@headlessui/react": "^2.2.9",
         "@hookform/resolvers": "^5.2.2",
         "axios": "^1.12.2",
@@ -27,11 +32,14 @@
     },
     "devDependencies": {
         "@biomejs/biome": "2.2.0",
+        "@capacitor/cli": "^8.6.2",
         "@tailwindcss/postcss": "^4",
         "@types/node": "^20",
         "@types/react": "^19",
         "@types/react-dom": "^19",
         "@types/react-input-mask": "^3.0.6",
+        "critters": "^0.0.23",
+        "serve": "^14.2.8",
         "tailwindcss": "^4",
         "typescript": "^5"
     }

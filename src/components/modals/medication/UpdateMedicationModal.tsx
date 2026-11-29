@@ -18,6 +18,7 @@ import {
 } from '@/validations';
 import { Medication } from '@/interfaces/medication';
 import MedicationHistoryModal from './HistoryMedicationModal';
+import { localNotificationService } from '@/services/device/LocalNotificationService';
 
 interface UpdateMedicationModalProps {
     visible: boolean;
@@ -124,8 +125,14 @@ export default function UpdateMedicationModal({
         }
 
         setIsSubmitting(true);
+
         try {
             await medicationService.deleteMedication(medicationData.id);
+
+            await localNotificationService.onMedicationRemoved(
+                medicationData.id,
+            );
+
             onClose();
             onMedicationUpdated?.();
         } catch (error) {
