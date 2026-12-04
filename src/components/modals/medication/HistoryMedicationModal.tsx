@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, Fragment } from 'react';
+import { useState, useEffect, Fragment } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import { Check, XCircle, Calendar, Filter, Pill } from 'lucide-react';
 import medicationService from '@/services/domains/medicationService';
@@ -68,19 +68,19 @@ export default function MedicationHistoryModal({
 
         switch (filter) {
             case 'today':
-                startDate = now.toISOString().split('T')[0];
+                startDate = Formatters.toSaoPauloDate(now);
                 break;
             case 'week':
                 const weekAgo = new Date(
                     now.getTime() - 7 * 24 * 60 * 60 * 1000,
                 );
-                startDate = weekAgo.toISOString().split('T')[0];
+                startDate = Formatters.toSaoPauloDate(weekAgo);
                 break;
             case 'month':
                 const monthAgo = new Date(
                     now.getTime() - 30 * 24 * 60 * 60 * 1000,
                 );
-                startDate = monthAgo.toISOString().split('T')[0];
+                startDate = Formatters.toSaoPauloDate(monthAgo);
                 break;
             default:
                 startDate = undefined;

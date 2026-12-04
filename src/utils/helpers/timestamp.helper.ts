@@ -1,11 +1,6 @@
 export const extractTimeFromTimestamp = (timestamp: string | null): string => {
     if (!timestamp) return '--:--:--';
 
-    const timeMatch = timestamp.match(/(\d{2}):(\d{2}):(\d{2})/);
-    if (timeMatch) {
-        return `${timeMatch[1]}:${timeMatch[2]}:${timeMatch[3]}`;
-    }
-
     const date = new Date(timestamp);
     if (isNaN(date.getTime())) return '--:--:--';
 
@@ -41,30 +36,18 @@ export const extractHourMinuteFromTimestamp = (
 export const formatTimestamp = (timestamp: string | null): string => {
     if (!timestamp) return '--/--/---- --:--:--';
 
-    const dateMatch = timestamp.match(/(\d{4})-(\d{2})-(\d{2})/);
-    const timeMatch = timestamp.match(/(\d{2}):(\d{2}):(\d{2})/);
-
-    if (dateMatch && timeMatch) {
-        const day = dateMatch[3];
-        const month = dateMatch[2];
-        const year = dateMatch[1];
-        const hours = timeMatch[1];
-        const minutes = timeMatch[2];
-        const seconds = timeMatch[3];
-        return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
-    }
-
     const date = new Date(timestamp);
     if (isNaN(date.getTime())) return '--/--/---- --:--:--';
-    return date.toLocaleString('pt-BR');
+
+    return date
+        .toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
+        .replace(',', '');
 };
 
 export const parseTimestamp = (timestamp: string | null): Date | null => {
     if (!timestamp) return null;
 
-    const localTimestamp = timestamp.replace('Z', '');
-
-    const date = new Date(localTimestamp);
+    const date = new Date(timestamp);
 
     return isNaN(date.getTime()) ? null : date;
 };

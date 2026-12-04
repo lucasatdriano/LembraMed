@@ -9,7 +9,7 @@ export interface Medication {
     periodend: string | null;
     status: boolean;
     pendingconfirmation: boolean;
-    pendinguntil: Date | null;
+    pendinguntil: string | null;
     createdat: string;
     doseintervalid: number;
     intervalinhours: number;

@@ -10,6 +10,11 @@ const Formatters = {
     extractHourMinute: extractHourMinuteFromTimestamp,
     formatTimestamp: formatTimestamp,
     parseTimestamp: parseTimestamp,
+    toSaoPauloDate: (date: Date) => {
+        return new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/Sao_Paulo',
+        }).format(date);
+    },
     splitPeriod: (period: string) => {
         if (
             !period ||
@@ -67,14 +72,19 @@ const Formatters = {
         if (!date) return '';
 
         if (typeof date === 'string') {
-            if (date.includes('T') && date.includes('Z')) {
-                const [datePart] = date.split('T');
-                const [year, month, day] = datePart.split('-');
-                return `${day}/${month}/${year}`;
+            const dateOnly = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (dateOnly) {
+                return `${dateOnly[3]}/${dateOnly[2]}/${dateOnly[1]}`;
             }
-            if (date.includes('-')) {
-                const [year, month, day] = date.split('-');
-                return `${day}/${month}/${year}`;
+
+            const parsed = new Date(date);
+            if (!isNaN(parsed.getTime())) {
+                return new Intl.DateTimeFormat('pt-BR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    timeZone: 'America/Sao_Paulo',
+                }).format(parsed);
             }
         }
 

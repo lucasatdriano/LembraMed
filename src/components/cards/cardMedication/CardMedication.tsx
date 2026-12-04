@@ -175,6 +175,7 @@ export default function CardMedication({
             onUpdate?.();
         } catch (error) {
             console.error('Erro ao marcar como tomado:', error);
+            onUpdate?.();
         } finally {
             setIsLoading(false);
         }
